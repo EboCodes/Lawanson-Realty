@@ -73,7 +73,7 @@
     const spec = isLand(l)
       ? `<div><dt>Lot</dt><dd>${(l.sqft || 0).toLocaleString('en-US')} ft²</dd></div><div><dt>Type</dt><dd>Land</dd></div>`
       : `<div><dt>Beds</dt><dd>${l.beds}</dd></div><div><dt>Baths</dt><dd>${l.baths}</dd></div><div><dt>Floor</dt><dd>${(l.sqft || 0).toLocaleString('en-US')} ft²</dd></div>`;
-    return `<li class="home rise">
+    return `<li class="home">
       <div class="home-photo">
         <img src="${photo(l.images[0], true)}" width="800" height="530" loading="lazy" alt="${esc(l.title)}">
         ${l.tag ? `<span class="home-tag">${esc(l.tag)}</span>` : ''}
@@ -202,7 +202,7 @@
   // ── Agents ──
   $('agent-list').innerHTML = MOCK_AGENTS.map((a) => {
     const count = MOCK_LISTINGS.filter((l) => l.agentId === a.id).length;
-    return `<li class="rise">
+    return `<li>
       <img src="${esc(a.image)}" width="700" height="875" loading="lazy" alt="${esc(a.name)}">
       <h3>${esc(a.name)}</h3>
       <p class="a-title">${esc(a.title)}</p>
@@ -245,14 +245,16 @@
   wire($('viewing-form'), 'Requested. The agent will confirm a time with you.');
   const today = new Date(); $('viewing-form').date.min = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 
-  // ── Entrance ──
-  let ticking = false;
-  function reveal() {
-    ticking = false;
-    document.querySelectorAll('.rise:not(.in)').forEach((el) => { if (el.getBoundingClientRect().top < innerHeight * 0.95) el.classList.add('in'); });
-  }
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(reveal); } }, { passive: true });
-  addEventListener('hashchange', reveal);
+  // In-page links scroll by script, so they also work inside embedded previews
+  function reveal() {}
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || a.getAttribute('href').length < 2) return;
+    const t = document.getElementById(a.getAttribute('href').slice(1));
+    if (!t) return;
+    e.preventDefault();
+    t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
 
   // Featured home in the hero opens its detail; monthly figure computed, not typed
   const feat = MOCK_LISTINGS.find((l) => l.id === +$('feature').dataset.id);

@@ -4,7 +4,7 @@ const MOCK_LISTINGS = [
     {
         id: 1,
         agentId: "sarah",
-        title: "Stunning Modern Farmhouse with Mountain Views",
+        title: "Working Farm with Barns and Valley Views",
         price: 1250000,
         displayPrice: "$1,250,000",
         listingType: "buy", // 'buy' or 'rent'
@@ -26,7 +26,7 @@ const MOCK_LISTINGS = [
         featured: true,
         tag: "New Listing",
         status: "Active",
-        description: "A masterpiece of modern design and rustic charm. This house features an open-concept living area, high ceilings, a chef's kitchen with premium appliances, and sweeping views of the valley. Perfect for a family that values both luxury and nature.",
+        description: "A working farm on open valley land: a four-bedroom farmhouse, two red timber barns, a machine shed and planted fields, with the hills on the horizon. Room for a family, a business, or both.",
         amenities: ["Central A/C", "Smart Home System", "Fenced Yard", "Outdoor Kitchen", "Fireplace", "Solar Panels"],
         images: ["1", "2", "3"]
     },
@@ -149,7 +149,7 @@ const MOCK_LISTINGS = [
     {
         id: 6,
         agentId: "sarah",
-        title: "Luxury Oceanfront Penthouse with Private Terrace",
+        title: "Marina Villa with Pool and Walled Garden",
         price: 3500000,
         displayPrice: "$3,500,000",
         listingType: "buy",
@@ -158,7 +158,7 @@ const MOCK_LISTINGS = [
         city: "San Francisco",
         state: "CA",
         zip: "94123",
-        type: "Condo",
+        type: "House",
         beds: 3,
         baths: 3,
         sqft: 2500,
@@ -171,8 +171,8 @@ const MOCK_LISTINGS = [
         featured: true,
         tag: "Luxury",
         status: "Active",
-        description: "Exclusive top-floor sanctuary featuring panoramic views of the Golden Gate Bridge and Bay. Direct elevator access, floor-to-ceiling glass walls, Italian marble baths, and custom automated window treatments.",
-        amenities: ["Private Elevator", "Terrace Jacuzzi", "24/7 Doorman", "Wine Cellar", "Custom Lighting"],
+        description: "A white-roofed villa set in mature palms, with a formal pool terrace, a walled garden and rooms that open straight onto the lawn. A short walk from the Marina Green.",
+        amenities: ["Pool", "Walled Garden", "Pool House", "Wine Cellar", "Two-Car Garage"],
         images: ["pent"]
     }
 ];
