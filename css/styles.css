@@ -238,3 +238,13 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; letter-spacing: -0.0
 @media (max-width: 420px) {
   .agent-list { grid-template-columns: 1fr; }
 }
+
+/* Small phones: the bar and card actions must fit in 320px */
+@media (max-width: 420px) {
+  .mark { font-size: 24px; }
+  .mark span { display: none; }
+  .home-actions { flex-wrap: wrap; }
+  .home-actions .button { flex: 1 1 100%; }
+  .home-actions .icon-btn { flex: 1; }
+  .home, .listings > li { min-width: 0; }
+}
