@@ -4,7 +4,7 @@ const MOCK_LISTINGS = [
     {
         id: 1,
         agentId: "sarah",
-        title: "Working Farm with Barns and Valley Views",
+        title: "Working Ranch with Historic Dairy Barns",
         price: 1250000,
         displayPrice: "$1,250,000",
         listingType: "buy", // 'buy' or 'rent'
@@ -26,9 +26,9 @@ const MOCK_LISTINGS = [
         featured: true,
         tag: "New Listing",
         status: "Active",
-        description: "A working farm on open valley land: a four-bedroom farmhouse, two red timber barns, a machine shed and planted fields, with the hills on the horizon. Room for a family, a business, or both.",
+        description: "A working ranch on open coastal grassland: a four-bedroom white ranch house, a historic dairy barn and outbuildings, fenced paddocks and cypress windbreaks. Room for a family, a business, or both.",
         amenities: ["Central A/C", "Smart Home System", "Fenced Yard", "Outdoor Kitchen", "Fireplace", "Solar Panels"],
-        images: ["1", "2", "3"]
+        images: ["ranch1", "ranch2", "ranch3"]
     },
     {
         id: 2,
@@ -115,7 +115,7 @@ const MOCK_LISTINGS = [
         status: "Active",
         description: "A rare opportunity to acquire a spacious, buildable parcel in highly sought-after Marin County. Utilities are stubbed to the property line. Topographical survey and preliminary architectural plans included.",
         amenities: ["Prime Location", "Flat Topography", "Utilities at Street", "Mountain Views"],
-        images: ["land"]
+        images: ["lot"]
     },
     {
         id: 5,
