@@ -254,6 +254,13 @@
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(reveal); } }, { passive: true });
   addEventListener('hashchange', reveal);
 
+  // Featured home in the hero opens its detail; monthly figure computed, not typed
+  const feat = MOCK_LISTINGS.find((l) => l.id === +$('feature').dataset.id);
+  if (feat) {
+    $('feature-monthly').textContent = `≈ ${usd(monthly(feat).total)}/mo`;
+    $('feature').addEventListener('click', () => openDetail(feat.id));
+  }
+
   persistSaved();
   updateTray();
   render();
