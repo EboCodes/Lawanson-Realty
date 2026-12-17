@@ -269,3 +269,12 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; letter-spacing: -0.0
 .strip a:hover { background: var(--fog); color: var(--char) !important; }
 @media (max-width: 820px) { .strip { display: none; } }.mark .tile { display: inline-flex !important; }
 .mark .tile { color: #fff !important; font: 400 26px/1 var(--display) !important; }
+
+/* Footer v3: a market snapshot, figures computed from the listings */
+.end-ledger { display: grid; grid-template-columns: auto 1fr; gap: 24px 48px; align-items: end; }
+.ledger { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--fog-2); }
+.ledger div { background: var(--paper); padding: 16px 20px; }
+.ledger dt { font-size: 14px; font-weight: 600; color: var(--char-soft); }
+.ledger dd { font: 400 clamp(28px, 3vw, 44px)/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.end-ledger .end-fine { grid-column: 1 / -1; margin-top: 0; }
+@media (max-width: 820px) { .end-ledger { grid-template-columns: 1fr; } .ledger { grid-template-columns: 1fr; } }

@@ -261,6 +261,13 @@
     $('feature').addEventListener('click', () => openDetail(feat.id));
   }
 
+  // Footer snapshot, computed from the data
+  const lows = MOCK_LISTINGS.map((l) => monthly(l).total);
+  const homes = MOCK_LISTINGS.filter((l) => !isLand(l));
+  $('lg-count').textContent = MOCK_LISTINGS.length;
+  $('lg-low').textContent = usd(Math.min(...lows)) + '/mo';
+  $('lg-size').textContent = Math.round(homes.reduce((a, l) => a + (l.sqft || 0), 0) / homes.length).toLocaleString('en-US') + ' ft²';
+
   persistSaved();
   updateTray();
   render();
