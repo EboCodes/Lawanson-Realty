@@ -33,31 +33,31 @@ const MOCK_LISTINGS = [
     {
         id: 2,
         agentId: "jessica",
-        title: "Executive Penthouse Suite in Financial District",
+        title: "Two-Level Furnished Flat in Noe Valley",
         price: 3800,
         displayPrice: "$3,800/mo",
         listingType: "rent",
-        location: "San Francisco, CA 94105",
-        address: "100 Montgomery St, Suite 4200",
+        location: "San Francisco, CA 94114",
+        address: "418 Sanchez Street",
         city: "San Francisco",
         state: "CA",
-        zip: "94105",
+        zip: "94114",
         type: "Apartment",
         beds: 1,
         baths: 1,
         sqft: 850,
         pricePerSqft: 4.47,
-        yearBuilt: 2022,
-        garage: 1,
+        yearBuilt: 1912,
+        garage: 0,
         hoa: 0,
         estInsurance: 45,
         estTaxRate: 0,
         featured: true,
         tag: "For Rent",
         status: "Active",
-        description: "Sleek, sophisticated high-rise living in the heart of San Francisco. Enjoy concierge services, a rooftop deck with 360-degree panoramic bay views, top-of-the-line appliances, and walking distance to transit hubs and fine dining.",
-        amenities: ["24/7 Concierge", "Rooftop Lounge", "Gym Access", "In-Unit Laundry", "EV Charging", "Pet Friendly"],
-        images: ["apat"]
+        description: "A furnished flat over two levels of a 1912 house: a dining room open to a white farmhouse kitchen with a bay window, and a staircase up to a bright bedroom. A short walk to the shops on 24th Street and the J-Church line.",
+        amenities: ["Furnished", "In-Unit Laundry", "Bay Window Kitchen", "Pet Friendly", "Near J-Church"],
+        images: ["apat", "flat2", "flat3"]
     },
     {
         id: 3,
@@ -86,7 +86,7 @@ const MOCK_LISTINGS = [
         status: "Active",
         description: "An ideal starter home or high-yield investment property. Freshly painted with updated hardwood flooring, custom cabinetry, two spacious sunlit bedrooms, and private community pool access.",
         amenities: ["Community Pool", "Private Balcony", "Secure Entry", "Extra Storage", "Dishwasher"],
-        images: ["condo"]
+        images: ["condo", "condo2", "condo3"]
     },
     {
         id: 4,
@@ -115,7 +115,7 @@ const MOCK_LISTINGS = [
         status: "Active",
         description: "A rare opportunity to acquire a spacious, buildable parcel in highly sought-after Marin County. Utilities are stubbed to the property line. Topographical survey and preliminary architectural plans included.",
         amenities: ["Prime Location", "Flat Topography", "Utilities at Street", "Mountain Views"],
-        images: ["lot"]
+        images: ["lot", "lot2", "lot3"]
     },
     {
         id: 5,
@@ -144,7 +144,7 @@ const MOCK_LISTINGS = [
         status: "Active",
         description: "Timeless craftsmanship meets modern family comfort. Featuring original oak floors, two stone fireplaces, formal dining hall, gourmet island kitchen, and a lush private backyard built for entertaining.",
         amenities: ["Formal Dining Room", "Two Fireplaces", "Finished Basement", "Wine Cellar", "Lush Lawn"],
-        images: ["tudor"]
+        images: ["tudor", "tudor2", "tudor3"]
     },
     {
         id: 6,
@@ -173,7 +173,7 @@ const MOCK_LISTINGS = [
         status: "Active",
         description: "A white-roofed villa set in mature palms, with a formal pool terrace, a walled garden and rooms that open straight onto the lawn. A short walk from the Marina Green.",
         amenities: ["Pool", "Walled Garden", "Pool House", "Wine Cellar", "Two-Car Garage"],
-        images: ["pent"]
+        images: ["pent", "villa2", "villa3"]
     }
 ];
 

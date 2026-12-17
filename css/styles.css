@@ -355,3 +355,8 @@ body { background: var(--fog); }
 }
 @media (prefers-reduced-motion: reduce) { .strip a, .home-photo img, .agent-list img { transition: none; } }
 .home-price span, .calc-parts dd { font-variant-numeric: normal; }
+.credits { grid-column: 1 / -1; font-size: 14px; color: var(--char-soft); }
+.credits summary { cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; font-weight: 500; color: var(--char); }
+.credits ul { list-style: none; display: grid; gap: 4px; padding-bottom: 8px; }
+.credits a { text-underline-offset: 3px; }
+.calc[hidden] { display: none; }
