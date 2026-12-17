@@ -260,3 +260,12 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; letter-spacing: -0.0
 .feature + .search { margin-top: 0; }
 @keyframes settle { from { transform: scale(1.06); opacity: 0.6; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .feature img { animation: none; } }
+
+/* Header v2: redwood tile logo, links in a segmented strip */
+.mark { display: inline-flex; align-items: center; gap: 10px; }
+.tile { width: 40px; height: 40px; background: var(--red); color: #fff; display: inline-flex; align-items: center; justify-content: center; font: 400 26px/1 var(--display); }
+.strip { display: inline-flex; background: var(--paper); padding: 4px; gap: 2px; }
+.strip a { padding: 0 16px; min-height: 40px !important; }
+.strip a:hover { background: var(--fog); color: var(--char) !important; }
+@media (max-width: 820px) { .strip { display: none; } }.mark .tile { display: inline-flex !important; }
+.mark .tile { color: #fff !important; font: 400 26px/1 var(--display) !important; }
