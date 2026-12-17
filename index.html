@@ -1,406 +1,177 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lawanson Realty - Premier Real Estate & Property Platform</title>
-    <meta name="description" content="Discover luxury homes, modern condos, executive rentals, and land parcels across top Bay Area neighborhoods with Lawanson Realty.">
-    
-    <!-- Fonts & Icons -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Custom Stylesheet -->
-    <link rel="stylesheet" href="css/styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lawanson Realty · Bay Area homes, priced by the month</title>
+  <meta name="description" content="Homes and rentals across the San Francisco Bay Area. Every home for sale shows its estimated monthly cost, with taxes, insurance and HOA included.">
+  <meta property="og:title" content="Lawanson Realty">
+  <meta property="og:description" content="Bay Area homes, priced by the month.">
+  <meta property="og:image" content="img/1.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add('js')</script>
 </head>
-<body class="min-h-screen flex flex-col antialiased bg-slate-50 text-slate-900">
+<body>
 
-    <!-- Header & Glass Navigation -->
-    <header class="glass-nav sticky top-0 z-40 transition-all">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-               
-                <!-- Logo -->
-                <a href="#" onclick="showPage('home'); resetAgentFilter();" class="flex items-center space-x-2 text-2xl font-black text-slate-900 tracking-tight">
-                    <span class="h-10 w-10 rounded-xl bg-teal-600 text-white flex items-center justify-center text-xl shadow-md">
-                        <i class="fa-solid fa-house-circle-check"></i>
-                    </span>
-                    <span>Lawanson <span class="text-teal-600">Realty</span></span>
-                </a>
-                
-                <!-- Navigation Links -->
-                <nav class="hidden md:flex items-center space-x-8 font-semibold text-sm">
-                    <button onclick="showPage('home'); resetAgentFilter();" data-page="home" class="nav-link text-teal-600 border-b-2 border-teal-600 py-1 transition">
-                        Listings
-                    </button>
-                    <button onclick="showPage('favorites')" data-page="favorites" class="nav-link text-gray-600 border-b-2 border-transparent py-1 transition flex items-center space-x-1.5">
-                        <span>Saved</span>
-                        <span class="favorites-count-badge bg-rose-500 text-white text-[10px] font-extrabold px-1.5 py-0.5 rounded-full hidden">0</span>
-                    </button>
-                    <button onclick="showPage('agents')" data-page="agents" class="nav-link text-gray-600 border-b-2 border-transparent py-1 transition">
-                        Agents
-                    </button>
-                    <button onclick="showPage('about')" data-page="about" class="nav-link text-gray-600 border-b-2 border-transparent py-1 transition">
-                        About Us
-                    </button>
-                </nav>
-                
-                <!-- Action Button -->
-                <div class="hidden md:block">
-                    <button onclick="openListPropertyModal()" class="px-5 py-2.5 text-sm font-bold rounded-xl text-white bg-teal-600 hover:bg-teal-700 transition duration-150 shadow-md hover:shadow-lg">
-                        List Your Home
-                    </button>
-                </div>
-                
-                <!-- Mobile Menu Button -->
-                <button id="mobile-menu-button" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" 
-                        class="md:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100 focus:outline-none">
-                    <i class="fa-solid fa-bars text-xl"></i>
-                </button>
-            </div>
-        </div>
+<header class="bar">
+  <a href="#top" class="mark">Lawanson <span>Realty</span></a>
+  <nav aria-label="Main">
+    <a href="#homes">Homes</a>
+    <a href="#agents">Agents</a>
+    <a href="#sell">Sell with us</a>
+    <button type="button" class="saved-btn" id="saved-toggle" aria-pressed="false">Saved <span id="saved-count">0</span></button>
+  </nav>
+</header>
 
-        <!-- Mobile Drawer Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-200 px-4 pt-2 pb-6 space-y-3">
-            <button onclick="showPage('home'); resetAgentFilter();" class="block w-full text-left py-2 text-base font-semibold text-gray-700">Listings</button>
-            <button onclick="showPage('favorites')" class="block w-full text-left py-2 text-base font-semibold text-gray-700 flex items-center justify-between">
-                <span>Saved Properties</span>
-                <span class="favorites-count-badge bg-rose-500 text-white text-xs font-bold px-2 py-0.5 rounded-full hidden">0</span>
-            </button>
-            <button onclick="showPage('agents')" class="block w-full text-left py-2 text-base font-semibold text-gray-700">Agents</button>
-            <button onclick="showPage('about')" class="block w-full text-left py-2 text-base font-semibold text-gray-700">About Us</button>
-            <button onclick="openListPropertyModal()" class="w-full mt-2 px-4 py-3 text-sm font-bold rounded-xl text-white bg-teal-600 hover:bg-teal-700">
-                List Your Home
-            </button>
-        </div>
-    </header>
+<main id="top">
 
-    <main class="flex-grow">
-        
-        <!-- 1. HOME / LISTINGS PAGE -->
-        <div id="page-home" class="page-content">
-            <!-- Hero Search Header -->
-            <section class="bg-slate-900 text-white py-16 sm:py-20 relative overflow-hidden">
-                <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#38bdf8_1px,transparent_1px)] [background-size:16px_16px]"></div>
-                
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-                    <h1 class="text-4xl sm:text-6xl font-black tracking-tight mb-4 leading-tight">
-                        Find Your Next <span class="text-teal-400">Home</span>
-                    </h1>
-                    <p class="text-base sm:text-xl text-slate-300 max-w-2xl mx-auto mb-10">
-                        Explore vetted property listings, executive rentals, and custom building sites across the Bay Area.
-                    </p>
-                    
-                    <!-- Search Filter Box -->
-                    <div class="max-w-5xl mx-auto bg-white p-4 rounded-3xl shadow-2xl text-slate-900 border border-slate-200">
-                        <!-- Buy / Rent / All Tabs -->
-                        <div class="flex space-x-2 mb-4 max-w-xs">
-                            <button id="tab-all" onclick="setListingTypeTab('all')" class="flex-1 py-1.5 text-xs font-bold rounded-lg bg-teal-600 text-white shadow-md transition">
-                                All
-                            </button>
-                            <button id="tab-buy" onclick="setListingTypeTab('buy')" class="flex-1 py-1.5 text-xs font-bold rounded-lg bg-gray-100 text-gray-700 hover:bg-gray-200 transition">
-                                Buy
-                            </button>
-                            <button id="tab-rent" onclick="setListingTypeTab('rent')" class="flex-1 py-1.5 text-xs font-bold rounded-lg bg-gray-100 text-gray-700 hover:bg-gray-200 transition">
-                                Rent
-                            </button>
-                        </div>
+  <section class="hero">
+    <h1>Bay Area homes, priced by the month.</h1>
+    <p class="hero-sub">Every home for sale shows what it would really cost you each month, with taxes, insurance and HOA in the number, before you book a viewing.</p>
 
-                        <!-- Filter Inputs Grid -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-6 gap-3">
-                            <input type="text" id="search-location" placeholder="City, Address, or Zip"
-                                   class="col-span-1 sm:col-span-2 p-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-semibold text-gray-900 placeholder-gray-400">
-                            
-                            <select id="search-type" class="p-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-semibold text-gray-900">
-                                <option value="">All Types</option>
-                                <option value="House">House</option>
-                                <option value="Apartment">Apartment</option>
-                                <option value="Condo">Condo</option>
-                                <option value="Land">Land</option>
-                            </select>
+    <form class="search" id="search" role="search" aria-label="Find a home">
+      <div class="seg" role="group" aria-label="Buy or rent">
+        <button type="button" data-mode="buy" aria-pressed="true">Buy</button>
+        <button type="button" data-mode="rent" aria-pressed="false">Rent</button>
+        <button type="button" data-mode="all" aria-pressed="false">All</button>
+      </div>
+      <label class="s-field s-where">
+        <span>Where</span>
+        <input type="search" id="q" placeholder="City, street or ZIP" autocomplete="off">
+      </label>
+      <label class="s-field">
+        <span>Monthly budget</span>
+        <select id="budget">
+          <option value="">Any</option>
+          <option value="3000">Up to $3,000</option>
+          <option value="5000">Up to $5,000</option>
+          <option value="8000">Up to $8,000</option>
+          <option value="12000">Up to $12,000</option>
+        </select>
+      </label>
+      <label class="s-field">
+        <span>Bedrooms</span>
+        <select id="beds">
+          <option value="0">Any</option>
+          <option value="1">1+</option>
+          <option value="2">2+</option>
+          <option value="3">3+</option>
+          <option value="4">4+</option>
+        </select>
+      </label>
+      <label class="s-field">
+        <span>Sort</span>
+        <select id="sort">
+          <option value="monthly-asc">Monthly cost, low first</option>
+          <option value="monthly-desc">Monthly cost, high first</option>
+          <option value="sqft-desc">Largest first</option>
+          <option value="new">Newest build first</option>
+        </select>
+      </label>
+    </form>
+  </section>
 
-                            <select id="search-beds" class="p-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-semibold text-gray-900">
-                                <option value="0">Beds (Any)</option>
-                                <option value="1">1+ Bed</option>
-                                <option value="2">2+ Beds</option>
-                                <option value="3">3+ Beds</option>
-                                <option value="4">4+ Beds</option>
-                            </select>
-
-                            <select id="search-sort" class="p-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-semibold text-gray-900">
-                                <option value="default">Sort: Default</option>
-                                <option value="price-asc">Price: Low to High</option>
-                                <option value="price-desc">Price: High to Low</option>
-                                <option value="sqft-desc">Sq. Ft: Largest</option>
-                            </select>
-
-                            <button onclick="filterAndSortListings()" 
-                                    class="p-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm transition shadow-md flex items-center justify-center space-x-2">
-                                <i class="fa-solid fa-magnifying-glass"></i>
-                                <span>Search</span>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Listings Results Grid -->
-            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8">
-                    <div>
-                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
-                            Featured Listings
-                        </h2>
-                        <p id="listing-count" class="text-sm font-semibold text-gray-500 mt-1"></p>
-                    </div>
-                </div>
-
-                <div id="listings-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <!-- Dynamic Listing Cards -->
-                </div>
-
-                <!-- No Results State -->
-                <div id="no-results" class="hidden text-center py-20 bg-white rounded-3xl border border-gray-200 shadow-sm">
-                    <i class="fa-solid fa-house-circle-xmark text-5xl text-gray-300 mb-4"></i>
-                    <h3 class="text-xl font-bold text-slate-800">No Properties Matched</h3>
-                    <p class="text-sm text-gray-500 mt-1">Try broadening your search query or price range.</p>
-                </div>
-            </section>
-        </div>
-
-        <!-- 2. PROPERTY DETAILS PAGE -->
-        <div id="page-details" class="page-content hidden">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-                <button onclick="showPage('home')" class="inline-flex items-center text-sm font-bold text-teal-700 hover:text-teal-900 mb-6 transition">
-                    <i class="fa-solid fa-arrow-left mr-2"></i> Back to All Listings
-                </button>
-                <div id="details-container">
-                    <!-- Dynamic Details -->
-                </div>
-            </div>
-        </div>
-
-        <!-- 3. FAVORITES / SAVED PAGE -->
-        <div id="page-favorites" class="page-content hidden">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-                <h1 class="text-3xl sm:text-4xl font-black text-slate-900 mb-2">Saved Properties</h1>
-                <p class="text-sm text-gray-500 mb-8">Your bookmarked listings saved in browser storage.</p>
-
-                <div id="favorites-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <!-- Dynamic Favorites Cards -->
-                </div>
-
-                <div id="favorites-empty" class="hidden text-center py-20 bg-white rounded-3xl border border-gray-200 shadow-sm">
-                    <i class="fa-regular fa-heart text-5xl text-gray-300 mb-4"></i>
-                    <h3 class="text-xl font-bold text-slate-800">No Saved Properties</h3>
-                    <p class="text-sm text-gray-500 mt-1">Click the heart icon on any property card to bookmark it here.</p>
-                    <button onclick="showPage('home')" class="mt-6 px-5 py-2.5 bg-teal-600 text-white font-bold text-sm rounded-xl hover:bg-teal-700 transition">
-                        Browse Listings
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- 4. AGENTS DIRECTORY PAGE -->
-        <div id="page-agents" class="page-content hidden">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-                <h1 class="text-3xl sm:text-4xl font-black text-slate-900 mb-2">Our Real Estate Advisors</h1>
-                <p class="text-sm text-gray-500 mb-10">Licensed specialists dedicated to guiding your property transactions.</p>
-                <div id="agents-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-                    <!-- Dynamic Agent Cards -->
-                </div>
-            </div>
-        </div>
-
-        <!-- 5. ABOUT US PAGE -->
-        <div id="page-about" class="page-content hidden">
-            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-                <h1 class="text-4xl font-black text-slate-900 mb-4">About Lawanson Realty</h1>
-                <p class="text-lg text-teal-700 font-semibold mb-10">Transparent, client-first real estate excellence.</p>
-                
-                <div class="bg-white p-8 sm:p-12 rounded-3xl border border-gray-200 shadow-sm space-y-10">
-                    <section>
-                        <h2 class="text-2xl font-bold text-slate-900 mb-3 border-b pb-2">Our Mission</h2>
-                        <p class="text-slate-700 text-base leading-relaxed">
-                            At Lawanson Realty, we streamline real estate transactions by bringing together localized market expertise, clear communication, and modern digital tools. Whether buying your first home or managing an executive portfolio, we deliver straightforward guidance every step of the way.
-                        </p>
-                    </section>
-                    
-                    <section>
-                        <h2 class="text-2xl font-bold text-slate-900 mb-4 border-b pb-2">Leadership Team</h2>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                            <div class="flex items-center space-x-4 bg-slate-50 p-4 rounded-2xl border border-gray-200">
-                                <img src="f1.webp" class="rounded-full h-16 w-16 object-cover border-2 border-teal-600" alt="Jane Doe">
-                                <div>
-                                    <p class="font-bold text-slate-900">Jane Lawanson</p>
-                                    <p class="text-xs font-semibold text-teal-600">Managing Director & CEO</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center space-x-4 bg-slate-50 p-4 rounded-2xl border border-gray-200">
-                                <img src="m1.webp" class="rounded-full h-16 w-16 object-cover border-2 border-teal-600" alt="Chris Smith">
-                                <div>
-                                    <p class="font-bold text-slate-900">Chris Lawanson</p>
-                                    <p class="text-xs font-semibold text-teal-600">Chief Operating Officer</p>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-                </div>
-            </div>
-        </div>
-
-    </main>
-
-    <!-- Floating Comparison Toolbar -->
-    <div id="compare-float-bar" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-6 py-3.5 rounded-full shadow-2xl border border-slate-700 flex items-center space-x-6 z-40 translate-y-full opacity-0">
-        <span id="compare-count-text" class="text-xs font-bold">0 Properties Selected</span>
-        <div class="flex items-center space-x-2">
-            <button onclick="openCompareModal()" class="px-4 py-1.5 text-xs font-bold rounded-full bg-teal-500 hover:bg-teal-400 text-slate-950 transition">
-                Compare Now
-            </button>
-            <button onclick="clearCompare()" class="p-1.5 text-xs text-gray-400 hover:text-white transition">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-        </div>
+  <section id="homes" class="homes" aria-labelledby="homes-title">
+    <div class="homes-head">
+      <h2 id="homes-title"><span id="result-count">0</span> homes</h2>
+      <p class="assume">Monthly cost assumes 20% down at 6.5% over 30 years. Open a home to change it.</p>
     </div>
+    <ul class="listings" id="listings"></ul>
+    <p class="none" id="none" hidden>No homes match. Try a bigger budget or fewer bedrooms.</p>
+  </section>
 
-    <!-- Modals -->
+  <section id="agents" class="agents" aria-labelledby="agents-title">
+    <h2 id="agents-title">Your agents</h2>
+    <ul class="agent-list" id="agent-list"></ul>
+  </section>
 
-    <!-- Schedule Showing Modal -->
-    <div id="modal-showing" class="fixed inset-0 bg-slate-950/70 z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-lg p-8 relative">
-            <button onclick="closeShowingModal()" class="absolute top-6 right-6 text-gray-400 hover:text-slate-800 text-lg">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            
-            <h3 class="text-2xl font-black text-slate-900 mb-2">Schedule a Property Showing</h3>
-            <p class="text-xs text-gray-500 mb-6">Select your preferred date and time slot to inspect the property.</p>
-
-            <form onsubmit="event.preventDefault(); alert('Showing request sent! An agent will contact you shortly.'); closeShowingModal();" class="space-y-4">
-                <input type="hidden" id="showing-listing-id">
-                
-                <div>
-                    <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Your Full Name</label>
-                    <input type="text" required placeholder="John Doe" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-semibold">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Email Address</label>
-                    <input type="email" required placeholder="john@example.com" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-semibold">
-                </div>
-
-                <div class="grid grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Preferred Date</label>
-                        <input type="date" required class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-semibold">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Time Slot</label>
-                        <select class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-semibold">
-                            <option>Morning (9AM - 12PM)</option>
-                            <option>Afternoon (12PM - 4PM)</option>
-                            <option>Evening (4PM - 7PM)</option>
-                        </select>
-                    </div>
-                </div>
-
-                <button type="submit" class="w-full py-3 bg-teal-600 text-white font-bold text-sm rounded-xl hover:bg-teal-700 transition shadow-md mt-4">
-                    Confirm Showing Request
-                </button>
-            </form>
-        </div>
+  <section id="sell" class="sell" aria-labelledby="sell-title">
+    <div class="sell-intro">
+      <h2 id="sell-title">Selling or letting?</h2>
+      <p>Tell us about the property. An agent who works that area will call within a working day with a valuation and a plan.</p>
     </div>
+    <form id="sell-form" class="form" action="https://formspree.io/f/xblykbrv" method="POST" novalidate>
+      <input type="hidden" name="_subject" value="Lawanson Realty: property to list">
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="trap" aria-hidden="true">
+      <label class="field field-full"><span>Property address</span><input name="address" type="text" autocomplete="street-address" required></label>
+      <label class="field"><span>Selling or letting</span><select name="intent"><option>Selling</option><option>Letting</option><option>Not decided</option></select></label>
+      <label class="field"><span>Bedrooms</span><input name="beds" type="number" min="0" max="20" inputmode="numeric"></label>
+      <label class="field"><span>Your name</span><input name="name" type="text" autocomplete="name" required></label>
+      <label class="field"><span>Phone or email</span><input name="contact" type="text" autocomplete="email" required></label>
+      <p class="error field-full" hidden role="alert"></p>
+      <div class="field-full form-foot"><button type="submit" class="button">Request a valuation</button><p class="status" role="status" aria-live="polite"></p></div>
+    </form>
+  </section>
 
-    <!-- List Your Property Modal -->
-    <div id="modal-list-property" class="fixed inset-0 bg-slate-950/70 z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-lg p-8 relative">
-            <button onclick="closeListPropertyModal()" class="absolute top-6 right-6 text-gray-400 hover:text-slate-800 text-lg">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            
-            <h3 class="text-2xl font-black text-slate-900 mb-2">List Your Property</h3>
-            <p class="text-xs text-gray-500 mb-6">Submit basic details to receive a free valuation & list on Lawanson Realty.</p>
+</main>
 
-            <form onsubmit="event.preventDefault(); alert('Property details received! A listing specialist will reach out within 24 hours.'); closeListPropertyModal();" class="space-y-4">
-                <div>
-                    <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Property Address</label>
-                    <input type="text" required placeholder="123 Main Street" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-semibold">
-                </div>
+<footer class="end">
+  <div class="end-row">
+    <p class="end-name">Lawanson <span>Realty</span></p>
+    <p><a href="#homes">Homes</a> · <a href="#agents">Agents</a> · <a href="#sell">Sell with us</a></p>
+  </div>
+  <p class="end-fine">Monthly costs are estimates from list price, 30-year fixed rate, typical tax, insurance and HOA, and are not a loan offer. Agents' DRE licence numbers are available on request. © <span id="year">2026</span> Lawanson Realty.</p>
+</footer>
 
-                <div class="grid grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Target Price ($)</label>
-                        <input type="number" required placeholder="750000" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-semibold">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Property Type</label>
-                        <select class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-semibold">
-                            <option>House</option>
-                            <option>Condo</option>
-                            <option>Apartment</option>
-                            <option>Land</option>
-                        </select>
-                    </div>
-                </div>
+<!-- Compare tray -->
+<div class="tray" id="tray" hidden>
+  <p><strong id="tray-count">0</strong> selected to compare</p>
+  <button type="button" class="button" id="tray-open">Compare</button>
+  <button type="button" class="text-btn" id="tray-clear">Clear</button>
+</div>
 
-                <div>
-                    <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Seller Name & Contact</label>
-                    <input type="text" required placeholder="Full Name & Phone Number" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-semibold">
-                </div>
+<!-- Home detail -->
+<dialog id="detail" class="sheet" aria-labelledby="d-title">
+  <div class="sheet-inner">
+    <button type="button" class="close" data-close aria-label="Close">×</button>
+    <div class="d-gallery" id="d-gallery"></div>
+    <div class="d-body">
+      <p class="d-tag" id="d-tag"></p>
+      <h2 id="d-title"></h2>
+      <p class="d-addr" id="d-addr"></p>
+      <dl class="spec" id="d-spec"></dl>
 
-                <button type="submit" class="w-full py-3 bg-teal-600 text-white font-bold text-sm rounded-xl hover:bg-teal-700 transition shadow-md mt-4">
-                    Submit Listing Proposal
-                </button>
-            </form>
-        </div>
+      <section class="calc" id="d-calc" aria-label="Monthly cost">
+        <div class="calc-total"><span>Estimated monthly cost</span><strong id="c-total">$0</strong></div>
+        <label class="slider"><span>Down payment <b id="c-down-v">20%</b></span><input type="range" id="c-down" min="5" max="50" step="5" value="20"></label>
+        <label class="slider"><span>Interest rate <b id="c-rate-v">6.5%</b></span><input type="range" id="c-rate" min="4" max="9" step="0.25" value="6.5"></label>
+        <dl class="calc-parts" id="c-parts"></dl>
+      </section>
+
+      <p class="d-desc" id="d-desc"></p>
+      <p class="d-amen" id="d-amen"></p>
+
+      <div class="d-agent" id="d-agent"></div>
+
+      <form id="viewing-form" class="form form-tight" action="https://formspree.io/f/xblykbrv" method="POST" novalidate>
+        <h3>Book a viewing</h3>
+        <input type="hidden" name="_subject" value="Lawanson Realty: viewing request">
+        <input type="hidden" name="property" id="v-property">
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="trap" aria-hidden="true">
+        <label class="field"><span>Your name</span><input name="name" type="text" autocomplete="name" required></label>
+        <label class="field"><span>Phone or email</span><input name="contact" type="text" autocomplete="email" required></label>
+        <label class="field field-full"><span>Preferred day</span><input name="date" type="date" required></label>
+        <p class="error field-full" hidden role="alert"></p>
+        <div class="field-full form-foot"><button type="submit" class="button">Request viewing</button><p class="status" role="status" aria-live="polite"></p></div>
+      </form>
     </div>
+  </div>
+</dialog>
 
-    <!-- Property Comparison Modal -->
-    <div id="modal-compare" class="fixed inset-0 bg-slate-950/80 z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-5xl p-8 relative max-h-[90vh] flex flex-col">
-            <div class="flex justify-between items-center mb-6">
-                <h3 class="text-2xl font-black text-slate-900">Side-by-Side Property Comparison</h3>
-                <button onclick="closeCompareModal()" class="text-gray-400 hover:text-slate-800 text-lg">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
+<!-- Compare -->
+<dialog id="compare" class="sheet sheet-wide" aria-labelledby="cmp-title">
+  <div class="sheet-inner cmp-inner">
+    <button type="button" class="close" data-close aria-label="Close">×</button>
+    <h2 id="cmp-title">Side by side</h2>
+    <div class="cmp-scroll"><table class="cmp" id="cmp-table"></table></div>
+  </div>
+</dialog>
 
-            <div id="compare-table-container" class="flex-grow overflow-y-auto">
-                <!-- Dynamic Comparison Table -->
-            </div>
-        </div>
-    </div>
-
-    <!-- Footer -->
-    <footer class="bg-slate-900 text-white mt-auto border-t border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-            <div class="flex flex-col md:flex-row justify-between items-center space-y-6 md:space-y-0">
-                <div class="flex items-center space-x-3">
-                    <span class="h-8 w-8 rounded-lg bg-teal-600 text-white flex items-center justify-center font-bold">
-                        <i class="fa-solid fa-house-circle-check"></i>
-                    </span>
-                    <span class="text-xl font-bold tracking-tight">Lawanson Realty</span>
-                </div>
-                <p class="text-xs text-slate-400">&copy; 2026 Lawanson Realty. All rights reserved. Equal Housing Opportunity.</p>
-                <div class="flex space-x-6 text-slate-400 text-lg">
-                    <a href="#" class="hover:text-teal-400 transition"><i class="fa-brands fa-facebook"></i></a>
-                    <a href="#" class="hover:text-teal-400 transition"><i class="fa-brands fa-linkedin"></i></a>
-                    <a href="#" class="hover:text-teal-400 transition"><i class="fa-brands fa-instagram"></i></a>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Javascript Modules -->
-    <script src="js/data.js"></script>
-    <script src="js/calculator.js"></script>
-    <script src="js/favorites.js"></script>
-    <script src="js/compare.js"></script>
-    <script src="js/app.js"></script>
+<script src="js/data.js" defer></script>
+<script src="js/calculator.js" defer></script>
+<script src="js/app.js" defer></script>
 </body>
 </html>

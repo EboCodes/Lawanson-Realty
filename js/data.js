@@ -28,7 +28,7 @@ const MOCK_LISTINGS = [
         status: "Active",
         description: "A masterpiece of modern design and rustic charm. This house features an open-concept living area, high ceilings, a chef's kitchen with premium appliances, and sweeping views of the valley. Perfect for a family that values both luxury and nature.",
         amenities: ["Central A/C", "Smart Home System", "Fenced Yard", "Outdoor Kitchen", "Fireplace", "Solar Panels"],
-        images: ["1.webp", "2.webp", "3.webp"]
+        images: ["1", "2", "3"]
     },
     {
         id: 2,
@@ -57,7 +57,7 @@ const MOCK_LISTINGS = [
         status: "Active",
         description: "Sleek, sophisticated high-rise living in the heart of San Francisco. Enjoy concierge services, a rooftop deck with 360-degree panoramic bay views, top-of-the-line appliances, and walking distance to transit hubs and fine dining.",
         amenities: ["24/7 Concierge", "Rooftop Lounge", "Gym Access", "In-Unit Laundry", "EV Charging", "Pet Friendly"],
-        images: ["apat.webp", "m1.webp"]
+        images: ["apat"]
     },
     {
         id: 3,
@@ -86,7 +86,7 @@ const MOCK_LISTINGS = [
         status: "Active",
         description: "An ideal starter home or high-yield investment property. Freshly painted with updated hardwood flooring, custom cabinetry, two spacious sunlit bedrooms, and private community pool access.",
         amenities: ["Community Pool", "Private Balcony", "Secure Entry", "Extra Storage", "Dishwasher"],
-        images: ["condo.webp", "f2.webp"]
+        images: ["condo"]
     },
     {
         id: 4,
@@ -115,7 +115,7 @@ const MOCK_LISTINGS = [
         status: "Active",
         description: "A rare opportunity to acquire a spacious, buildable parcel in highly sought-after Marin County. Utilities are stubbed to the property line. Topographical survey and preliminary architectural plans included.",
         amenities: ["Prime Location", "Flat Topography", "Utilities at Street", "Mountain Views"],
-        images: ["land.webp"]
+        images: ["land"]
     },
     {
         id: 5,
@@ -144,7 +144,7 @@ const MOCK_LISTINGS = [
         status: "Active",
         description: "Timeless craftsmanship meets modern family comfort. Featuring original oak floors, two stone fireplaces, formal dining hall, gourmet island kitchen, and a lush private backyard built for entertaining.",
         amenities: ["Formal Dining Room", "Two Fireplaces", "Finished Basement", "Wine Cellar", "Lush Lawn"],
-        images: ["tudor.webp", "m2.webp"]
+        images: ["tudor"]
     },
     {
         id: 6,
@@ -173,7 +173,7 @@ const MOCK_LISTINGS = [
         status: "Active",
         description: "Exclusive top-floor sanctuary featuring panoramic views of the Golden Gate Bridge and Bay. Direct elevator access, floor-to-ceiling glass walls, Italian marble baths, and custom automated window treatments.",
         amenities: ["Private Elevator", "Terrace Jacuzzi", "24/7 Doorman", "Wine Cellar", "Custom Lighting"],
-        images: ["pent.webp", "1.webp", "2.webp"]
+        images: ["pent"]
     }
 ];
 
@@ -186,7 +186,7 @@ const MOCK_AGENTS = [
         phone: "(555) 501-1234",
         email: "sarah.c@lawansonrealty.com",
         location: "San Francisco & Oakland Hills",
-        image: "f1.webp",
+        image: "img/agent-f1.webp",
         experienceYears: 12,
         salesCount: 145,
         bio: "Specializing in high-end residential estates and architectural landmarks across the Bay Area for over a decade."
@@ -199,7 +199,7 @@ const MOCK_AGENTS = [
         phone: "(555) 501-5678",
         email: "michael.r@lawansonrealty.com",
         location: "San Jose & Silicon Valley",
-        image: "m2.webp",
+        image: "img/agent-m2.webp",
         experienceYears: 8,
         salesCount: 92,
         bio: "Passionate about helping first-time buyers navigate competitive Silicon Valley markets with clarity and ease."
@@ -212,7 +212,7 @@ const MOCK_AGENTS = [
         phone: "(555) 501-9012",
         email: "jessica.l@lawansonrealty.com",
         location: "San Francisco Financial District",
-        image: "f2.webp",
+        image: "img/agent-f2.webp",
         experienceYears: 6,
         salesCount: 78,
         bio: "Dedicated expert in downtown luxury high-rises, investment condos, and high-end rental properties."
@@ -225,7 +225,7 @@ const MOCK_AGENTS = [
         phone: "(555) 501-3456",
         email: "david.k@lawansonrealty.com",
         location: "Marin County & North Bay",
-        image: "m1.webp",
+        image: "img/agent-m1.webp",
         experienceYears: 15,
         salesCount: 210,
         bio: "Specializing in land development, custom home sites, and strategic property investments throughout Marin."
