@@ -19,6 +19,25 @@
   }
   const isLand = (l) => l.type === 'Land' || !l.beds;
   const photo = (key, small) => `img/${key}${small ? '-sm' : ''}.webp`;
+  // Photos fade in once decoded; the placeholder colour shows until then
+  function fadeIn(root) {
+    root.querySelectorAll('img').forEach((img) => {
+      if (img.complete && img.naturalWidth) return;
+      img.classList.add('loading');
+      const done = () => img.classList.remove('loading');
+      img.addEventListener('load', done, { once: true });
+      img.addEventListener('error', done, { once: true });
+    });
+  }
+  // Start fetching a home's first large photo when the visitor heads for it
+  const warmed = new Set();
+  function warm(id) {
+    if (warmed.has(id)) return; warmed.add(id);
+    const l = MOCK_LISTINGS.find((x) => x.id === id);
+    if (!l) return;
+    const big = matchMedia('(max-width: 820px)').matches ? photo(l.images[0], true) : photo(l.images[0]);
+    const im = new Image(); im.decoding = 'async'; im.src = big;
+  }
 
   // ── State ──
   const state = { mode: 'buy', q: '', budget: 0, beds: 0, sort: 'monthly-asc', savedOnly: false, agent: null };
@@ -75,7 +94,7 @@
       : `<div><dt>Beds</dt><dd>${l.beds}</dd></div><div><dt>Baths</dt><dd>${l.baths}</dd></div><div><dt>Floor</dt><dd>${(l.sqft || 0).toLocaleString('en-US')} ft²</dd></div>`;
     return `<li class="home">
       <div class="home-photo">
-        <img src="${photo(l.images[0], true)}" width="800" height="530" loading="lazy" alt="${esc(l.title)}">
+        <img src="${photo(l.images[0], true)}" width="720" height="477" loading="lazy" decoding="async" alt="${esc(l.title)}">
         ${l.tag ? `<span class="home-tag">${esc(l.tag)}</span>` : ''}
       </div>
       <div class="home-body">
@@ -103,8 +122,14 @@
     $('none').hidden = list.length > 0;
     $('none').textContent = state.savedOnly ? 'Nothing saved yet. Tap the heart on any home to keep it here.' : 'No homes match. Try a bigger budget or fewer bedrooms.';
     reveal();
+    fadeIn($('listings'));
   }
 
+  ['pointerover', 'focusin', 'touchstart'].forEach((ev) => $('listings').addEventListener(ev, (e) => {
+    const b = e.target.closest('.home')?.querySelector('[data-open]');
+    if (b) warm(+b.dataset.open);
+  }, { passive: true }));
+  $('feature').addEventListener('pointerover', () => warm(+$('feature').dataset.id), { once: true });
   $('listings').addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b) return;
@@ -161,7 +186,8 @@
   function openDetail(id) {
     const l = MOCK_LISTINGS.find((x) => x.id === id);
     current = l;
-    $('d-gallery').innerHTML = l.images.map((k, i) => `<img src="${photo(k)}" width="1600" height="1060" ${i ? 'loading="lazy"' : ''} alt="${esc(l.title)}, photo ${i + 1}">`).join('');
+    $('d-gallery').innerHTML = l.images.map((k, i) => `<img src="${photo(k)}" srcset="${photo(k, true)} 720w, ${photo(k)} 1400w" sizes="(max-width: 820px) 88vw, 540px" width="1400" height="930" decoding="async" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} alt="${esc(l.title)}, photo ${i + 1}">`).join('');
+    fadeIn($('d-gallery'));
     $('d-tag').textContent = [l.tag, l.type, l.listingType === 'rent' ? 'For rent' : 'For sale'].filter(Boolean).join(' · ');
     $('d-title').textContent = l.title;
     $('d-addr').textContent = `${l.address}, ${l.location}`;

@@ -360,3 +360,9 @@ body { background: var(--fog); }
 .credits ul { list-style: none; display: grid; gap: 4px; padding-bottom: 8px; }
 .credits a { text-underline-offset: 3px; }
 .calc[hidden] { display: none; }
+
+/* Photo loading: placeholder tone, then a quick fade-in */
+.home-photo, .d-gallery img, .feature { background-color: var(--fog-2); }
+.home-photo img, .d-gallery img { transition: opacity 400ms ease, transform 900ms var(--ease-out); }
+img.loading { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .home-photo img, .d-gallery img { transition: none; } }
